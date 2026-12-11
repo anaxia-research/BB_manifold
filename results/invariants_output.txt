@@ -1,0 +1,4 @@
+degree-2 invariants (divisor classes on A x A): 3
+degree-4 invariants (Hodge classes in H^4): 8
+span of products of divisor classes in H^4: 6 ; exceptional: 2
+exceptional directions: 2

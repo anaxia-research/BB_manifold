@@ -1,0 +1,5 @@
+trial 0: r(N delta) = 110, r(N delta + divisor part) = 119, r(+ delta x divisors) = 119  of 120
+trial 1: r(N delta) = 110, r(N delta + divisor part) = 119, r(+ delta x divisors) = 119  of 120
+trial 2: r(N delta) = 110, r(N delta + divisor part) = 119, r(+ delta x divisors) = 119  of 120
+exceptional basis direction 0: r = 110, with divisor part 119
+exceptional basis direction 1: r = 110, with divisor part 119

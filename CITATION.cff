@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "The Bhattacharjee–Bhattacharya manifold: properties, the number Omega, Lean 4 checks and figures"
+url: "https://github.com/anaxia-research/BB_manifold"
+repository-code: "https://github.com/anaxia-research/BB_manifold"
+authors:
+  - family-names: Bhattacharjee
+    given-names: Deep
+    orcid: "https://orcid.org/0000-0003-0466-750X"
+  - family-names: Bhattacharya
+    given-names: Ushashi
+    orcid: "https://orcid.org/0009-0002-2254-3914"
+license: MIT
+keywords:
+  - "Hodge conjecture"
+  - "Mumford fourfolds"
+  - "semiregularity"
+  - "Lean 4"
+abstract: "Definition and proved properties of the Bhattacharjee–Bhattacharya manifold, the computation of its number Omega = 119 on a Mumford square, Lean 4 checks of the finite facts, and figures."

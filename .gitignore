@@ -1,0 +1,6 @@
+.lake/
+lean/.lake/
+*.olean
+*.ilean
+__pycache__/
+python/bb_basis.npy

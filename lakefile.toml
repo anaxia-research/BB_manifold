@@ -1,0 +1,6 @@
+name = "BBManifold"
+defaultTargets = ["BBManifold"]
+
+[[lean_lib]]
+name = "BBManifold"
+srcDir = "lean"

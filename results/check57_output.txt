@@ -1,0 +1,9 @@
+alpha+abar     none             r = 30 of 66
+alpha+abar     generic c0=0     r = 57 of 66
+alpha+abar     generic incl c0  r = 57 of 66
+generic in W   none             r = 30 of 66
+generic in W   generic c0=0     r = 57 of 66
+generic in W   generic incl c0  r = 57 of 66
+alpha only     none             r = 15 of 66
+alpha only     generic c0=0     r = 51 of 66
+alpha only     generic incl c0  r = 51 of 66

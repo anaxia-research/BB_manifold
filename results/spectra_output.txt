@@ -1,0 +1,3 @@
+E0^6: 57 of 66; sigma_r/sigma_1 = 6.55e-02, next = 2.06e-16
+N delta: 110 of 120; sigma_r/sigma_1 = 2.43e-01, next = 3.56e-15
+N delta + gamma: 119 of 120; sigma_r/sigma_1 = 3.65e-02, next = 2.83e-16
