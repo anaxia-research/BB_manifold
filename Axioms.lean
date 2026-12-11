@@ -37,7 +37,7 @@ elab "#audit_bb_manifold" : command => do
 
 /-! ## Main results -/
 
--- Section 1: the closure graph and its minimal sets
+-- Sections 1 to 7
 #print axioms BBManifold.Dimensions.dims
 #print axioms BBManifold.Dimensions.h10
 #print axioms BBManifold.MumfordSquare.sizes
@@ -51,3 +51,26 @@ elab "#audit_bb_manifold" : command => do
 #print axioms BBManifold.StackedSquares.eight_diamonds
 #print axioms BBManifold.StackedSquares.signs_anticommute
 #print axioms BBManifold.StackedSquares.threefolds_have_pm_one
+#print axioms BBManifold.CMKey.vandermonde
+#print axioms BBManifold.CMKey.subtorus_teeth
+#print axioms BBManifold.CMKey.piece_teeth
+#print axioms BBManifold.CMKey.piece_deposit
+#print axioms BBManifold.CMKey.special_counts
+#print axioms BBManifold.CMKey.at_least_four
+#print axioms BBManifold.K3Route.signature_and_hodge
+#print axioms BBManifold.K3Route.picard
+#print axioms BBManifold.K3Route.lattice7
+#print axioms BBManifold.K3Route.lattice9
+#print axioms BBManifold.K3Route.nikulin
+#print axioms BBManifold.K3Route.units
+#print axioms BBManifold.K3Route.index
+#print axioms BBManifold.K3Route.ks_copies
+#print axioms BBManifold.K3Route.contraction
+#print axioms BBManifold.K3Route.lie_class_count
+#print axioms BBManifold.MasterEquation.blocks
+#print axioms BBManifold.MasterEquation.scaled
+#print axioms BBManifold.MasterEquation.twist_change
+#print axioms BBManifold.MasterEquation.p_data
+#print axioms BBManifold.MasterEquation.cancellation
+#print axioms BBManifold.MasterEquation.bb_master
+#print axioms BBManifold.MasterEquation.lock_counts
