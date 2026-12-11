@@ -73,7 +73,7 @@ python/invariants.py     Hodge classes of a Mumford square (writes bb_basis.npy)
 python/omega.py          the number Omega (three random trials)
 python/check57.py        the value 57 at E0^6
 python/spectra.py        singular values of the three cases (writes results/spectra.npz)
-figures/*.py             the four figures
+figures/*.py             the four figures (white background); trim.py and pad.py give the four panels one common shape
 results/                 outputs of the programs
 ```
 

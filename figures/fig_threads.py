@@ -17,7 +17,7 @@ def proj(z1, z2):
 def fibre_pts(eta, phi, t):
     return np.cos(eta / 2) * np.exp(1j * t), np.sin(eta / 2) * np.exp(1j * (t + phi))
 
-BG = '#040a18'
+BG = 'white'
 fig = plt.figure(figsize=(10, 10), dpi=220, facecolor=BG)
 ax = fig.add_subplot(111, projection='3d', computed_zorder=False)
 ax.set_facecolor(BG)
@@ -30,29 +30,29 @@ for k in range(3):
 R = 1.04 * rmax; a = (R**2 - 1) / (R**2 + 1); print('outer sphere radius', R, 'x4 =', a)
 u = np.linspace(0, 2 * np.pi, 120); v = np.linspace(0, np.pi, 60)
 U, V = np.meshgrid(u, v)
-ax.plot_surface(R * np.cos(U) * np.sin(V), R * np.sin(U) * np.sin(V), R * np.cos(V), color='#1b3a66', alpha=0.10,
+ax.plot_surface(R * np.cos(U) * np.sin(V), R * np.sin(U) * np.sin(V), R * np.cos(V), color='#9db8dc', alpha=0.10,
                 linewidth=0, shade=False, zorder=0)
 for lat in np.linspace(-80, 80, 17):
     th = np.radians(lat); ax.plot(R * np.cos(th) * np.cos(u), R * np.cos(th) * np.sin(u), R * np.sin(th) * np.ones_like(u),
-                                  color='#6fa8ff', lw=0.35, alpha=0.35, zorder=1)
+                                  color='#5b7fb3', lw=0.4, alpha=0.40, zorder=1)
 for lon in np.linspace(0, 180, 13)[:-1]:
     ph = np.radians(lon); w = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(R * np.cos(w) * np.cos(ph), R * np.cos(w) * np.sin(ph), R * np.sin(w), color='#6fa8ff', lw=0.35, alpha=0.35, zorder=1)
+    ax.plot(R * np.cos(w) * np.cos(ph), R * np.cos(w) * np.sin(ph), R * np.sin(w), color='#5b7fb3', lw=0.4, alpha=0.40, zorder=1)
 # coordinate cross through the centre
 for d in np.eye(3):
-    ax.plot(*[np.array([-1.15 * R, 1.15 * R]) * d[k] for k in range(3)], color='#9fc4ff', lw=0.5, alpha=0.4, zorder=1)
+    ax.plot(*[np.array([-0.98 * R, 0.98 * R]) * d[k] for k in range(3)], color='#7a8aa3', lw=0.6, alpha=0.5, zorder=1)
 
 # Clifford torus eta = pi/2, faint mesh
 s = np.linspace(0, 2 * np.pi, 90); tt = np.linspace(0, 2 * np.pi, 90)
 S, T = np.meshgrid(s, tt)
 X, Y, Z = proj(np.cos(np.pi / 4) * np.exp(1j * S), np.sin(np.pi / 4) * np.exp(1j * T))
-ax.plot_wireframe(X, Y, Z, rstride=6, cstride=6, color='#88b4ff', lw=0.25, alpha=0.30, zorder=2)
+ax.plot_wireframe(X, Y, Z, rstride=6, cstride=6, color='#6f8fc4', lw=0.3, alpha=0.35, zorder=2)
 
 # three Hopf bands
 cmaps = [LinearSegmentedColormap.from_list('g', ['#7a4a00', '#ffcf5a', '#fff4c9']),
          LinearSegmentedColormap.from_list('b', ['#0a3a7a', '#4fb3ff', '#d6f0ff']),
          LinearSegmentedColormap.from_list('r', ['#6a0a3a', '#ff5fa2', '#ffd6e8'])]
-edge = ['#ffd77a', '#7fd0ff', '#ff8fc0']
+edge = ['#c98a00', '#1f78c8', '#d1307a']
 names = [r'$V_1$', r'$V_2$', r'$V_3$']
 t = np.linspace(0, 2 * np.pi, 400)
 for k in range(3):
@@ -66,10 +66,10 @@ for k in range(3):
                     zorder=3 + k)
     for e in (etas[0], etas[-1]):                  # glowing rims
         x, y, zz = proj(*fibre_pts(e, phi, t))
-        for lw, al in ((5.0, 0.06), (2.6, 0.15), (1.2, 0.55), (0.5, 1.0)):
+        for lw, al in ((3.0, 0.10), (1.4, 0.45), (0.7, 1.0)):
             ax.plot(x, y, zz, color=edge[k], lw=lw, alpha=al, zorder=6 + k)
     x, y, zz = proj(*fibre_pts(np.pi / 2, phi, t))  # core fibre
-    ax.plot(x, y, zz, color='white', lw=0.7, alpha=0.9, zorder=9)
+    ax.plot(x, y, zz, color='#1b2a44', lw=0.8, alpha=0.9, zorder=9)
     xo, yo, zo = proj(*fibre_pts(etas[-1], phi, t)); i = np.argmax(xo**2 + yo**2 + zo**2)
     ax.text(xo[i] * 1.07, yo[i] * 1.07, zo[i] * 1.07 + 0.15, names[k], color=edge[k], fontsize=19, zorder=10)
 
@@ -77,17 +77,17 @@ for k in range(3):
 for m in range(24):
     x, y, zz = proj(*fibre_pts(np.pi / 2 + 0.75 * np.sin(m), 2 * np.pi * m / 24, t))
     out = x**2 + y**2 + zz**2 > (0.985 * R)**2; x, y, zz = [np.where(out, np.nan, c) for c in (x, y, zz)]
-    ax.plot(x, y, zz, color='#cfe3ff', lw=0.3, alpha=0.4, zorder=2)
+    ax.plot(x, y, zz, color='#8aa1c4', lw=0.35, alpha=0.45, zorder=2)
 
 lim = 1.02 * R
 ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_zlim(-lim, lim); ax.set_box_aspect((1, 1, 1), zoom=1.32)
 ax.view_init(elev=22, azim=38); ax.set_axis_off()
-fig.text(0.5, 0.955, 'Bhattacharjee–Bhattacharya manifold: the three threads of $SL_2^3$', color='#eaf2ff',
+fig.text(0.5, 0.955, 'Bhattacharjee–Bhattacharya manifold: the three threads of $SL_2^3$', color='#142a4f',
          ha='center', fontsize=17)
 fig.text(0.5, 0.925, r'Hopf bands in $SU(2)\cong S^3$ for $V_1, V_2, V_3$, stereographically projected; '
-         r'$H^1(A)=V_1\otimes V_2\otimes V_3$', color='#a9c3ea', ha='center', fontsize=11.5)
+         r'$H^1(A)=V_1\otimes V_2\otimes V_3$', color='#41557a', ha='center', fontsize=11.5)
 fig.text(0.5, 0.035, r'$\dim_{\mathbb{C}} Z = 6$,   $\dim_{\mathbb{C}} A\times A = 8$,   '
-         r'$\Omega = \operatorname{rank}(HT^2 \to H^*) = 119 = 120 - 1$', color='#ffe39a', ha='center', fontsize=13)
+         r'$\Omega = \operatorname{rank}(HT^2 \to H^*) = 119 = 120 - 1$', color='#8a5a00', ha='center', fontsize=13)
 plt.subplots_adjust(0, 0, 1, 1)
 fig.savefig('fig_bb_threads.png', facecolor=BG, dpi=220)
 print('ok')

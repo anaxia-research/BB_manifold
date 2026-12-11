@@ -61,7 +61,7 @@ for j, (px, py, pz) in enumerate(pts):
     ax.text(px, py, pz + h + 0.42, lab, fontsize=12 if j == 3 else 9.5, ha='center',
             color='#7a4a00' if j == 3 else '#333333', zorder=11)
 
-ax.text(-3.6, -1.2, -1.3, r'Mumford curve $C$ (schematic surface)', fontsize=12, color='#16324f')
+fig.text(0.06, 0.2, r'Mumford curve $C$ (schematic surface)', fontsize=12.5, color='#16324f')
 ax.text(2.2, -2.3, 0.2, r'free direction along $C$: $120-119=1$', fontsize=11.5, color='#9a4d00', bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#e09f3e', alpha=0.9))
 ax.set_xlim(-2.7, 2.7); ax.set_ylim(-2.0, 2.0); ax.set_zlim(-0.8, 2.6)
 ax.set_box_aspect((5.4, 4.0, 3.4), zoom=1.15); ax.view_init(elev=24, azim=-62); ax.set_axis_off()
